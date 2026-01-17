@@ -4,10 +4,14 @@ import os
 from datetime import datetime, timedelta
 
 import gui
+import notifications
 
 import asciichartpy
 
-API_KEY = "demo"
+with open("config.json", "r") as f:
+    config = json.load(f)
+
+API_KEY = config["api_key"]
 STOCKS_FILE = "stock_list.json"
 
 def load_stocks():
@@ -91,7 +95,8 @@ def check_stock(stock, stock_drop_percentage, display_type):
     percentage_change = (current_price - initial_price) / initial_price * 100
 
     if percentage_change < -stock_drop_percentage:
-        gui.notify_user(stock, percentage_change)
+        notifications.notify_user(stock, percentage_change)
+        notifications.send_email(stock, percentage_change)
 
     if int(display_type) == 1:
         gui.draw_trading_stock_output(stock, percentage_change, prices)

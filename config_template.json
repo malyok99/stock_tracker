@@ -1,0 +1,11 @@
+{
+	"api_key": "demo",
+
+	"email": {
+		"smtp_server": "smtp.burner_service.com",
+		"username": "burner_service_username",
+		"password": "burner_service_password",
+		"sender_email": "burner_service_email@domain.com",
+		"receiver_email": "your_own_mail@example.com"
+	}
+}

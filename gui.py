@@ -1,5 +1,4 @@
 import asciichartpy
-import notify2
 
 class color:
     PURPLE = '\033[95m'
@@ -12,14 +11,6 @@ class color:
     BOLD = '\033[1m'
     UNDERLINE = '\033[4m'
     END = '\033[0m'
-
-def notify_user(stock, percentage_change):
-    notify2.init("Stock Monitor")
-    notification = notify2.Notification(
-        f"{stock} Alert",
-        f"{stock} has dropped by {percentage_change:.2f}% in the last month."
-    )
-    notification.show()
 
 # ohlcv stands for stock Open,High,Low,Close,Volume
 

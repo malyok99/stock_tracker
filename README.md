@@ -1,4 +1,4 @@
-# Compiling
+# Building
 
 ```bash
 pip install pyinstaller
@@ -8,6 +8,14 @@ cd dist
 ```
 
 # Usage:
+### Basic configuration
+
+Copy to the dist directory and rename the file "config_template.json" to "config.json", and inside the config.json set your own API key which you can get for free from Alpha Vantage.
+```bash
+cp ../config_template.json ./config.json
+```
+If you want to receive email notifications too, then fill the values with your email and burner email to send notifications from in the same config.json.
+
 ### Background monitoring
 
 ```bash
